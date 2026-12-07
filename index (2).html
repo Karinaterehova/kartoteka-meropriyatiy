@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎭 Картотека внеурочных мероприятий — Рогалевская СОШ</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Rubik:wght@400;500;600;700;800&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #ec4899;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --info: #06b6d4;
+    --dark: #1e293b;
+    --gray: #64748b;
+    --light: #f8fafc;
+    --white: #ffffff;
+    --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+    --gradient-6: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+    --gradient-7: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    --shadow: 0 10px 40px rgba(99, 102, 241, 0.15);
+    --shadow-lg: 0 20px 60px rgba(99, 102, 241, 0.25);
+}
+
+body {
+    font-family: 'Rubik', sans-serif;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+.screen { display: none; animation: fadeIn 0.5s ease; }
+.screen.active { display: block; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(-30px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); } 50% { box-shadow: 0 0 0 20px rgba(99, 102, 241, 0); } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+@keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+/* ===== АВТОРИЗАЦИЯ ===== */
+.auth-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+}
+
+.auth-bg { position: absolute; inset: 0; pointer-events: none; }
+.auth-bg .shape {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0.15;
+    background: white;
+    animation: float 6s ease-in-out infinite;
+}
+.auth-bg .shape:nth-child(1) { width: 300px; height: 300px; top: -100px; left: -100px; }
+.auth-bg .shape:nth-child(2) { width: 200px; height: 200px; bottom: -50px; right: -50px; animation-delay: 2s; }
+.auth-bg .shape:nth-child(3) { width: 150px; height: 150px; top: 50%; left: 50%; animation-delay: 4s; }
+
+.auth-container {
+    background: rgba(255,255,255,0.98);
+    border-radius: 30px;
+    padding: 40px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+    z-index: 1;
+}
+
+.auth-logo { text-align: center; margin-bottom: 30px; }
+.auth-logo-icon {
+    width: 100px; height: 100px;
+    background: var(--gradient-1);
+    border-radius: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: white;
+    margin-bottom: 15px;
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+    animation: bounce 2s ease infinite;
+}
+.auth-logo h1 { font-family: 'Comfortaa', cursive; font-size: 2rem; color: var(--dark); margin-bottom: 8px; }
+.auth-logo p { color: var(--gray); font-size: 0.95rem; }
+
+.auth-tabs { display: flex; gap: 10px; margin-bottom: 25px; background: var(--light); border-radius: 15px; padding: 5px; }
+.auth-tab {
+    flex: 1; padding: 12px; text-align: center; border-radius: 12px; cursor: pointer;
+    font-weight: 700; color: var(--gray); transition: all 0.3s; border: none;
+    background: transparent; font-size: 0.95rem; font-family: inherit;
+}
+.auth-tab.active { background: var(--gradient-1); color: white; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4); }
+
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-weight: 700; color: var(--dark); margin-bottom: 8px; font-size: 0.9rem; }
+.form-group label i { color: var(--primary); margin-right: 5px; }
+.form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 14px 16px; border: 2px solid #e2e8f0; border-radius: 12px;
+    font-size: 1rem; font-family: inherit; transition: all 0.3s; background: var(--white);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--primary); box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+.btn {
+    padding: 14px 28px; border: none; border-radius: 50px; font-size: 1rem; font-weight: 700;
+    cursor: pointer; transition: all 0.3s; display: inline-flex; align-items: center;
+    justify-content: center; gap: 8px; font-family: inherit; touch-action: manipulation; min-height: 48px;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--gradient-1); color: white; width: 100%; padding: 16px; font-size: 1.05rem; box-shadow: 0 6px 20px rgba(99, 102, 241, 0.4); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(99, 102, 241, 0.6); }
+.btn-secondary { background: var(--light); color: var(--dark); }
+.btn-secondary:hover { background: #e2e8f0; }
+.btn-success { background: var(--gradient-4); color: white; }
+.btn-danger { background: var(--danger); color: white; }
+.btn-accent { background: var(--gradient-5); color: white; }
+.btn-info { background: var(--gradient-3); color: white; }
+.btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+.btn-outline:hover { background: var(--primary); color: white; }
+
+/* ===== ГЛАВНОЕ ПРИЛОЖЕНИЕ ===== */
+.app-container { max-width: 1300px; margin: 0 auto; padding: 20px; }
+
+.app-header {
+    background: white; border-radius: 20px; padding: 20px 25px; margin-bottom: 20px;
+    box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 15px; position: relative; overflow: hidden;
+}
+.app-header::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 5px;
+    background: linear-gradient(90deg, #667eea, #f093fb, #4facfe, #43e97b, #fa709a);
+}
+.app-header-left { display: flex; align-items: center; gap: 15px; }
+.app-header-icon {
+    width: 55px; height: 55px; background: var(--gradient-1); border-radius: 15px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: white;
+}
+.app-header-info h2 { font-size: 1.3rem; color: var(--dark); margin-bottom: 3px; }
+.app-header-info p { color: var(--gray); font-size: 0.9rem; }
+.app-header-right { display: flex; gap: 10px; align-items: center; }
+.user-avatar {
+    width: 45px; height: 45px; background: var(--gradient-2); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; color: white;
+    font-weight: 700; font-size: 1.1rem;
+}
+
+.nav-tabs {
+    display: flex; gap: 10px; margin-bottom: 20px; overflow-x: auto;
+    padding-bottom: 5px; scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+    background: white; padding: 12px 20px; border-radius: 15px; cursor: pointer;
+    font-weight: 600; color: var(--gray); transition: all 0.3s; white-space: nowrap;
+    border: 2px solid transparent; display: flex; align-items: center; gap: 8px;
+    font-size: 0.95rem; box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+.nav-tab:hover { transform: translateY(-2px); }
+.nav-tab.active {
+    background: white; color: var(--primary); border-color: var(--primary);
+    box-shadow: 0 5px 15px rgba(99, 102, 241, 0.2);
+}
+
+.tab-content { display: none; animation: fadeIn 0.4s ease; }
+.tab-content.active { display: block; }
+
+/* ===== СТАТИСТИКА ===== */
+.stats-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px; margin-bottom: 25px;
+}
+.stat-card {
+    background: white; padding: 20px; border-radius: 18px; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 15px; transition: all 0.3s;
+    animation: slideUp 0.5s ease backwards; position: relative; overflow: hidden;
+}
+.stat-card::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 5px; height: 100%;
+}
+.stat-card:nth-child(1)::before { background: var(--gradient-1); }
+.stat-card:nth-child(2)::before { background: var(--gradient-2); }
+.stat-card:nth-child(3)::before { background: var(--gradient-3); }
+.stat-card:nth-child(4)::before { background: var(--gradient-4); }
+.stat-card:nth-child(5)::before { background: var(--gradient-5); }
+.stat-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.stat-icon {
+    width: 55px; height: 55px; border-radius: 15px; display: flex;
+    align-items: center; justify-content: center; font-size: 1.5rem; color: white; flex-shrink: 0;
+}
+.stat-icon.purple { background: var(--gradient-1); }
+.stat-icon.pink { background: var(--gradient-2); }
+.stat-icon.blue { background: var(--gradient-3); }
+.stat-icon.green { background: var(--gradient-4); }
+.stat-icon.orange { background: var(--gradient-5); }
+.stat-info h3 { font-size: 1.8rem; color: var(--dark); font-weight: 800; }
+.stat-info p { color: var(--gray); font-size: 0.85rem; }
+
+/* ===== КАРТОЧКИ ===== */
+.card {
+    background: white; border-radius: 20px; padding: 25px;
+    box-shadow: var(--shadow); margin-bottom: 20px; transition: all 0.3s;
+}
+.card:hover { box-shadow: var(--shadow-lg); }
+.card-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px; flex-wrap: wrap; gap: 10px;
+}
+.card-title { font-size: 1.4rem; font-weight: 800; color: var(--dark); display: flex; align-items: center; gap: 10px; }
+.card-title i { color: var(--primary); }
+
+/* ===== ФИЛЬТРЫ ===== */
+.filter-bar {
+    display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 20px;
+    background: white; padding: 15px; border-radius: 15px; box-shadow: var(--shadow);
+}
+.filter-chip {
+    padding: 8px 16px; border-radius: 20px; cursor: pointer; font-weight: 600;
+    font-size: 0.85rem; transition: all 0.3s; background: var(--light); color: var(--gray);
+    border: 2px solid transparent;
+}
+.filter-chip:hover { transform: translateY(-2px); }
+.filter-chip.active { background: var(--gradient-1); color: white; box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3); }
+
+.search-input {
+    flex: 1; min-width: 200px; padding: 10px 15px; border: 2px solid #e2e8f0;
+    border-radius: 20px; font-family: inherit; font-size: 0.95rem;
+}
+.search-input:focus { outline: none; border-color: var(--primary); }
+
+/* ===== КАРТОЧКИ МЕРОПРИЯТИЙ ===== */
+.events-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 15px;
+}
+.event-card {
+    background: white; border-radius: 18px; overflow: hidden; box-shadow: var(--shadow);
+    transition: all 0.3s; cursor: pointer; position: relative;
+    animation: slideUp 0.5s ease backwards;
+}
+.event-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+.event-banner {
+    height: 100px; display: flex; align-items: center; justify-content: center;
+    font-size: 3rem; color: white; position: relative; overflow: hidden;
+}
+.event-banner::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.2), transparent);
+}
+.event-body { padding: 18px; }
+.event-title { font-weight: 700; color: var(--dark); font-size: 1.05rem; margin-bottom: 8px; }
+.event-desc { color: var(--gray); font-size: 0.85rem; line-height: 1.5; margin-bottom: 12px;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.event-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.event-tag {
+    background: var(--light); padding: 4px 10px; border-radius: 15px;
+    font-size: 0.75rem; font-weight: 600; color: var(--primary);
+}
+.event-footer { display: flex; justify-content: space-between; align-items: center; }
+.event-rating { display: flex; gap: 3px; color: var(--accent); font-size: 0.9rem; }
+.event-fav {
+    background: transparent; border: none; font-size: 1.3rem; cursor: pointer;
+    color: #cbd5e1; transition: all 0.3s;
+}
+.event-fav.active { color: var(--secondary); transform: scale(1.2); }
+.event-fav:hover { transform: scale(1.3); }
+
+/* ===== КАЛЕНДАРЬ ===== */
+.calendar-container {
+    background: white; border-radius: 20px; padding: 25px; box-shadow: var(--shadow);
+}
+.calendar-header {
+    display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;
+}
+.calendar-nav-btn {
+    background: var(--light); border: none; width: 40px; height: 40px; border-radius: 50%;
+    cursor: pointer; font-size: 1.1rem; color: var(--primary); transition: all 0.3s;
+}
+.calendar-nav-btn:hover { background: var(--primary); color: white; transform: scale(1.1); }
+.calendar-title { font-size: 1.3rem; font-weight: 800; color: var(--dark); }
+.calendar-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px;
+}
+.calendar-day-name {
+    text-align: center; font-weight: 700; color: var(--gray); padding: 10px 5px;
+    font-size: 0.85rem; text-transform: uppercase;
+}
+.calendar-day {
+    aspect-ratio: 1; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; border-radius: 12px; cursor: pointer; transition: all 0.3s;
+    background: var(--light); position: relative; padding: 5px; min-height: 60px;
+}
+.calendar-day:hover { background: var(--gradient-1); color: white; transform: scale(1.05); }
+.calendar-day.empty { background: transparent; cursor: default; }
+.calendar-day.empty:hover { transform: none; background: transparent; }
+.calendar-day.today { background: var(--gradient-5); color: white; font-weight: 800; }
+.calendar-day.has-event::after {
+    content: ''; position: absolute; bottom: 6px; width: 6px; height: 6px;
+    background: var(--secondary); border-radius: 50%;
+}
+.calendar-day-number { font-weight: 600; font-size: 0.95rem; }
+
+/* ===== ГЕНЕРАТОР ===== */
+.generator-form {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px;
+}
+.generator-result {
+    background: linear-gradient(135deg, #f0f9ff, #e0f2fe); padding: 25px;
+    border-radius: 15px; border-left: 5px solid var(--primary); margin-top: 20px;
+    animation: fadeIn 0.5s ease;
+}
+.generator-result h4 { color: var(--primary); margin-bottom: 15px; font-size: 1.2rem; }
+.stage-block {
+    background: white; padding: 15px; border-radius: 12px; margin-bottom: 10px;
+    border-left: 4px solid var(--primary); display: flex; gap: 15px; align-items: start;
+}
+.stage-block:nth-child(even) { border-left-color: var(--secondary); }
+.stage-block:nth-child(3n) { border-left-color: var(--accent); }
+.stage-time {
+    background: var(--gradient-1); color: white; padding: 5px 12px; border-radius: 20px;
+    font-weight: 700; font-size: 0.85rem; flex-shrink: 0;
+}
+.stage-content h5 { color: var(--dark); margin-bottom: 5px; }
+.stage-content p { color: var(--gray); font-size: 0.9rem; line-height: 1.5; }
+
+/* ===== ЧЕК-ЛИСТ ===== */
+.checklist-section { margin-bottom: 20px; }
+.checklist-title {
+    font-size: 1.1rem; font-weight: 700; color: var(--dark); margin-bottom: 12px;
+    display: flex; align-items: center; gap: 10px; padding: 10px 15px;
+    background: var(--light); border-radius: 12px;
+}
+.checklist-title i { color: var(--primary); }
+.checklist-item {
+    background: white; padding: 12px 15px; border-radius: 10px; margin-bottom: 8px;
+    display: flex; align-items: center; gap: 12px; transition: all 0.3s;
+    cursor: pointer; border: 2px solid transparent;
+}
+.checklist-item:hover { border-color: var(--primary); transform: translateX(5px); }
+.checklist-item.checked { background: #d1fae5; border-color: var(--success); opacity: 0.8; }
+.checklist-item.checked .checklist-text { text-decoration: line-through; color: var(--gray); }
+.checklist-checkbox {
+    width: 22px; height: 22px; border: 2px solid var(--gray); border-radius: 6px;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    transition: all 0.3s;
+}
+.checklist-item.checked .checklist-checkbox {
+    background: var(--success); border-color: var(--success); color: white;
+}
+.checklist-text { color: var(--dark); font-size: 0.95rem; }
+
+/* ===== УДИВИ МЕНЯ ===== */
+.surprise-card {
+    background: linear-gradient(135deg, #667eea, #f093fb, #fa709a);
+    background-size: 200% 200%;
+    animation: gradientShift 5s ease infinite;
+    color: white; padding: 40px; border-radius: 25px; text-align: center;
+    box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+    margin-bottom: 20px;
+}
+.surprise-card h3 { font-size: 1.8rem; margin-bottom: 15px; font-family: 'Comfortaa', cursive; }
+.surprise-card p { font-size: 1.1rem; opacity: 0.95; margin-bottom: 20px; line-height: 1.6; }
+.surprise-btn {
+    background: white; color: var(--primary); border: none; padding: 15px 30px;
+    border-radius: 50px; font-weight: 800; font-size: 1.1rem; cursor: pointer;
+    transition: all 0.3s; box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+.surprise-btn:hover { transform: scale(1.05) rotate(-2deg); }
+.surprise-btn:active { transform: scale(0.95); }
+
+/* ===== МОИ МЕРОПРИЯТИЯ ===== */
+.my-events-list { display: flex; flex-direction: column; gap: 12px; }
+.my-event-item {
+    background: white; padding: 18px; border-radius: 15px; box-shadow: var(--shadow);
+    display: flex; justify-content: space-between; align-items: center; gap: 15px;
+    transition: all 0.3s; flex-wrap: wrap;
+}
+.my-event-item:hover { transform: translateX(5px); box-shadow: var(--shadow-lg); }
+.my-event-info { flex: 1; min-width: 200px; }
+.my-event-title { font-weight: 700; color: var(--dark); font-size: 1.05rem; margin-bottom: 5px; }
+.my-event-meta { color: var(--gray); font-size: 0.85rem; display: flex; gap: 12px; flex-wrap: wrap; }
+.my-event-meta span { display: flex; align-items: center; gap: 5px; }
+
+/* ===== РЕЙТИНГ ===== */
+.stars-rating { display: flex; gap: 5px; font-size: 1.5rem; cursor: pointer; }
+.stars-rating i { color: #cbd5e1; transition: all 0.2s; }
+.stars-rating i.active { color: var(--accent); transform: scale(1.1); }
+.stars-rating i:hover { transform: scale(1.2); }
+
+/* ===== ЗАМЕТКИ ===== */
+.notes-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 15px;
+}
+.note-card {
+    background: white; padding: 18px; border-radius: 15px; box-shadow: var(--shadow);
+    transition: all 0.3s; position: relative; border-left: 5px solid var(--primary);
+}
+.note-card:nth-child(2n) { border-left-color: var(--secondary); }
+.note-card:nth-child(3n) { border-left-color: var(--accent); }
+.note-card:nth-child(4n) { border-left-color: var(--success); }
+.note-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.note-header { display: flex; justify-content: space-between; align-items: start; margin-bottom: 10px; }
+.note-title { font-weight: 700; color: var(--dark); font-size: 1.05rem; flex: 1; }
+.note-delete {
+    background: var(--danger); color: white; border: none; width: 28px; height: 28px;
+    border-radius: 50%; cursor: pointer; font-size: 0.8rem; transition: all 0.3s;
+}
+.note-delete:hover { transform: rotate(90deg); }
+.note-text { color: var(--gray); font-size: 0.9rem; line-height: 1.6; margin-bottom: 10px; white-space: pre-wrap; }
+.note-date { font-size: 0.75rem; color: #94a3b8; }
+
+/* ===== МОДАЛЬНЫЕ ОКНА ===== */
+.modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    z-index: 1000; align-items: center; justify-content: center; padding: 20px;
+    backdrop-filter: blur(5px);
+}
+.modal-overlay.active { display: flex; animation: fadeIn 0.3s; }
+.modal {
+    background: white; border-radius: 25px; padding: 30px; max-width: 700px;
+    width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: var(--shadow-lg);
+    animation: slideUp 0.4s ease;
+}
+.modal-header {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 20px; padding-bottom: 15px; border-bottom: 3px solid var(--light);
+}
+.modal-title { font-size: 1.4rem; font-weight: 800; color: var(--dark); display: flex; align-items: center; gap: 10px; }
+.modal-close {
+    background: var(--light); border: none; width: 40px; height: 40px; border-radius: 50%;
+    font-size: 1.3rem; cursor: pointer; transition: all 0.3s; color: var(--gray);
+}
+.modal-close:hover { background: var(--danger); color: white; transform: rotate(90deg); }
+.modal-banner {
+    height: 150px; border-radius: 15px; display: flex; align-items: center;
+    justify-content: center; font-size: 4rem; color: white; margin-bottom: 20px;
+}
+.modal-section { margin-bottom: 20px; }
+.modal-section h4 { color: var(--primary); margin-bottom: 10px; font-size: 1.05rem; }
+.modal-section p { color: var(--dark); line-height: 1.7; }
+.modal-section ul { margin-left: 20px; }
+.modal-section li { margin-bottom: 5px; color: var(--dark); line-height: 1.6; }
+
+/* ===== ПУСТОЕ СОСТОЯНИЕ ===== */
+.empty-state { text-align: center; padding: 50px 20px; color: var(--gray); }
+.empty-state i { font-size: 4rem; margin-bottom: 15px; opacity: 0.4; }
+.empty-state h3 { font-size: 1.3rem; margin-bottom: 8px; color: var(--dark); }
+
+/* ===== УВЕДОМЛЕНИЯ ===== */
+.notification {
+    position: fixed; top: 20px; right: 20px; background: white;
+    padding: 15px 25px; border-radius: 15px; box-shadow: var(--shadow-lg);
+    z-index: 2000; display: none; align-items: center; gap: 12px;
+    animation: slideIn 0.3s; max-width: 350px;
+}
+.notification.show { display: flex; }
+.notification.success { border-left: 5px solid var(--success); }
+.notification.info { border-left: 5px solid var(--info); }
+.notification.warning { border-left: 5px solid var(--accent); }
+.notification.error { border-left: 5px solid var(--danger); }
+
+/* ===== FAB ===== */
+.fab {
+    position: fixed; bottom: 30px; right: 30px; width: 65px; height: 65px;
+    border-radius: 50%; background: var(--gradient-2); color: white; border: none;
+    font-size: 1.8rem; cursor: pointer; box-shadow: 0 10px 30px rgba(236, 72, 153, 0.5);
+    transition: all 0.3s; z-index: 100; animation: pulse 2s infinite;
+}
+.fab:hover { transform: scale(1.1) rotate(90deg); }
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 768px) {
+    .auth-container { padding: 30px 20px; }
+    .auth-logo h1 { font-size: 1.6rem; }
+    .app-header { padding: 15px; }
+    .app-header-info h2 { font-size: 1.1rem; }
+    .card { padding: 18px; }
+    .stats-grid { grid-template-columns: 1fr 1fr; }
+    .events-grid { grid-template-columns: 1fr; }
+    .generator-form { grid-template-columns: 1fr; }
+    .calendar-day { min-height: 45px; }
+    .calendar-day-number { font-size: 0.8rem; }
+    .surprise-card { padding: 25px; }
+    .surprise-card h3 { font-size: 1.4rem; }
+}
+@media (max-width: 480px) {
+    .stats-grid { grid-template-columns: 1fr; }
+    .nav-tab { padding: 10px 15px; font-size: 0.85rem; }
+    .my-event-item { flex-direction: column; align-items: stretch; }
+    .calendar-day { min-height: 40px; padding: 2px; }
+    .calendar-day-name { font-size: 0.7rem; padding: 5px 2px; }
+}
+
+.modal::-webkit-scrollbar { width: 8px; }
+.modal::-webkit-scrollbar-track { background: var(--light); border-radius: 4px; }
+.modal::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- ===== АВТОРИЗАЦИЯ ===== -->
+<div id="authScreen" class="screen active">
+    <div class="auth-screen">
+        <div class="auth-bg"><div class="shape"></div><div class="shape"></div><div class="shape"></div></div>
+        <div class="auth-container">
+            <div class="auth-logo">
+                <div class="auth-logo-icon">🎭</div>
+                <h1>Картотека мероприятий</h1>
+                <p>Рогалевская средняя общеобразовательная школа</p>
+            </div>
+            <div class="auth-tabs">
+                <button class="auth-tab active" onclick="switchAuthTab('login', this)">Вход</button>
+                <button class="auth-tab" onclick="switchAuthTab('register', this)">Регистрация</button>
+            </div>
+            <form id="loginForm" onsubmit="handleLogin(event)">
+                <div class="form-group"><label><i class="fas fa-user"></i> ФИО педагога</label><input type="text" id="loginName" required placeholder="Петрова Анна Сергеевна"></div>
+                <div class="form-group"><label><i class="fas fa-chalkboard-teacher"></i> Должность</label><select id="loginRole" required><option value="">-- Выберите --</option><option>Классный руководитель</option><option>Учитель-предметник</option><option>Воспитатель ГПД</option><option>Педагог-организатор</option><option>Социальный педагог</option><option>Психолог</option><option>Заместитель директора</option></select></div>
+                <div class="form-group"><label><i class="fas fa-lock"></i> Пароль</label><input type="password" id="loginPassword" required placeholder="Введите пароль"></div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> Войти</button>
+            </form>
+            <form id="registerForm" style="display:none" onsubmit="handleRegister(event)">
+                <div class="form-group"><label><i class="fas fa-user"></i> ФИО педагога</label><input type="text" id="regName" required placeholder="Петрова Анна Сергеевна"></div>
+                <div class="form-group"><label><i class="fas fa-chalkboard-teacher"></i> Должность</label><select id="regRole" required><option value="">-- Выберите --</option><option>Классный руководитель</option><option>Учитель-предметник</option><option>Воспитатель ГПД</option><option>Педагог-организатор</option><option>Социальный педагог</option><option>Психолог</option><option>Заместитель директора</option></select></div>
+                <div class="form-group"><label><i class="fas fa-school"></i> Класс / подразделение</label><input type="text" id="regClass" placeholder="Например: 5А"></div>
+                <div class="form-group"><label><i class="fas fa-lock"></i> Пароль</label><input type="password" id="regPassword" required placeholder="Мин. 4 символа" minlength="4"></div>
+                <div class="form-group"><label><i class="fas fa-lock"></i> Повторите пароль</label><input type="password" id="regPassword2" required placeholder="Повторите пароль"></div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-user-plus"></i> Зарегистрироваться</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- ===== ГЛАВНОЕ ПРИЛОЖЕНИЕ ===== -->
+<div id="appScreen" class="screen">
+    <div class="app-container">
+        <div class="app-header">
+            <div class="app-header-left">
+                <div class="app-header-icon">🎭</div>
+                <div class="app-header-info">
+                    <h2 id="teacherNameDisplay">Педагог</h2>
+                    <p id="teacherRoleDisplay">Должность • Класс</p>
+                </div>
+            </div>
+            <div class="app-header-right">
+                <div class="user-avatar" id="userAvatar">П</div>
+                <button class="btn btn-secondary" onclick="logout()" style="padding: 10px 15px; font-size: 0.9rem;"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+            </div>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" onclick="switchTab('home', this)"><i class="fas fa-home"></i> Главная</div>
+            <div class="nav-tab" onclick="switchTab('catalog', this)"><i class="fas fa-book-open"></i> Картотека</div>
+            <div class="nav-tab" onclick="switchTab('calendar', this)"><i class="fas fa-calendar-alt"></i> Календарь</div>
+            <div class="nav-tab" onclick="switchTab('generator', this)"><i class="fas fa-magic"></i> Генератор</div>
+            <div class="nav-tab" onclick="switchTab('checklist', this)"><i class="fas fa-tasks"></i> Чек-лист</div>
+            <div class="nav-tab" onclick="switchTab('favorites', this)"><i class="fas fa-heart"></i> Избранное</div>
+            <div class="nav-tab" onclick="switchTab('myevents', this)"><i class="fas fa-star"></i> Мои планы</div>
+            <div class="nav-tab" onclick="switchTab('notes', this)"><i class="fas fa-sticky-note"></i> Заметки</div>
+        </div>
+        
+        <!-- ГЛАВНАЯ -->
+        <div id="tab-home" class="tab-content active">
+            <div class="surprise-card">
+                <h3>🎲 Удиви меня!</h3>
+                <p>Не знаешь, что провести на этой неделе? Нажми кнопку и получи случайную идею мероприятия с полным описанием</p>
+                <button class="surprise-btn" onclick="surpriseMe()"><i class="fas fa-dice"></i> Дать идею</button>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-icon purple"><i class="fas fa-book-open"></i></div><div class="stat-info"><h3 id="statTotal">0</h3><p>Всего мероприятий</p></div></div>
+                <div class="stat-card"><div class="stat-icon pink"><i class="fas fa-heart"></i></div><div class="stat-info"><h3 id="statFav">0</h3><p>В избранном</p></div></div>
+                <div class="stat-card"><div class="stat-icon blue"><i class="fas fa-calendar-check"></i></div><div class="stat-info"><h3 id="statPlanned">0</h3><p>Запланировано</p></div></div>
+                <div class="stat-card"><div class="stat-icon green"><i class="fas fa-sticky-note"></i></div><div class="stat-info"><h3 id="statNotes">0</h3><p>Заметок</p></div></div>
+                <div class="stat-card"><div class="stat-icon orange"><i class="fas fa-star"></i></div><div class="stat-info"><h3 id="statAvgRating">0</h3><p>Средний рейтинг</p></div></div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header"><div class="card-title"><i class="fas fa-bolt"></i> Быстрый доступ</div></div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px;">
+                    <button class="btn btn-primary" onclick="switchTab('catalog', document.querySelectorAll('.nav-tab')[1])" style="width: 100%;"><i class="fas fa-book-open"></i> Открыть картотеку</button>
+                    <button class="btn btn-accent" onclick="switchTab('generator', document.querySelectorAll('.nav-tab')[3])" style="width: 100%;"><i class="fas fa-magic"></i> Сгенерировать сценарий</button>
+                    <button class="btn btn-info" onclick="switchTab('checklist', document.querySelectorAll('.nav-tab')[4])" style="width: 100%;"><i class="fas fa-tasks"></i> Чек-лист подготовки</button>
+                    <button class="btn btn-success" onclick="openNoteModal()" style="width: 100%;"><i class="fas fa-pen"></i> Быстрая заметка</button>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header"><div class="card-title"><i class="fas fa-fire"></i> Популярные мероприятия</div></div>
+                <div class="events-grid" id="popularEvents"></div>
+            </div>
+        </div>
+        
+        <!-- КАРТОТЕКА -->
+        <div id="tab-catalog" class="tab-content">
+            <div class="filter-bar">
+                <input type="text" class="search-input" id="searchInput" placeholder="🔍 Поиск по названию..." oninput="filterEvents()">
+                <div class="filter-chip active" data-filter="all" onclick="setFilter('all', this)">Все</div>
+                <div class="filter-chip" data-filter="классный час" onclick="setFilter('классный час', this)">Классные часы</div>
+                <div class="filter-chip" data-filter="праздник" onclick="setFilter('праздник', this)">Праздники</div>
+                <div class="filter-chip" data-filter="экскурсия" onclick="setFilter('экскурсия', this)">Экскурсии</div>
+                <div class="filter-chip" data-filter="конкурс" onclick="setFilter('конкурс', this)">Конкурсы</div>
+                <div class="filter-chip" data-filter="акция" onclick="setFilter('акция', this)">Акции</div>
+                <div class="filter-chip" data-filter="проект" onclick="setFilter('проект', this)">Проекты</div>
+                <div class="filter-chip" data-filter="спорт" onclick="setFilter('спорт', this)">Спорт</div>
+                <div class="filter-chip" data-filter="творчество" onclick="setFilter('творчество', this)">Творчество</div>
+            </div>
+            <div class="events-grid" id="eventsGrid"></div>
+        </div>
+        
+        <!-- КАЛЕНДАРЬ -->
+        <div id="tab-calendar" class="tab-content">
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button class="calendar-nav-btn" onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                    <div class="calendar-title" id="calendarTitle"></div>
+                    <button class="calendar-nav-btn" onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+            </div>
+            <div class="card" style="margin-top: 20px;">
+                <div class="card-header"><div class="card-title"><i class="fas fa-calendar-plus"></i> Запланировать мероприятие</div></div>
+                <div class="generator-form">
+                    <div class="form-group"><label>Мероприятие</label><select id="planEvent"></select></div>
+                    <div class="form-group"><label>Дата</label><input type="date" id="planDate"></div>
+                    <div class="form-group"><label>Класс</label><input type="text" id="planClass" placeholder="5А"></div>
+                </div>
+                <button class="btn btn-primary" onclick="planEvent()" style="width: auto;"><i class="fas fa-plus"></i> Запланировать</button>
+            </div>
+        </div>
+        
+        <!-- ГЕНЕРАТОР -->
+        <div id="tab-generator" class="tab-content">
+            <div class="card">
+                <div class="card-header"><div class="card-title"><i class="fas fa-magic"></i> Генератор сценария мероприятия</div></div>
+                <p style="color: var(--gray); margin-bottom: 20px;">Выберите параметры — и получите готовый пошаговый сценарий с таймингом</p>
+                <div class="generator-form">
+                    <div class="form-group"><label><i class="fas fa-tag"></i> Тип мероприятия</label><select id="genType"><option>Классный час</option><option>Праздник</option><option>Игровая программа</option><option>Экскурсия</option><option>Конкурс</option><option>Акция</option><option>Проектная работа</option><option>Спортивное мероприятие</option></select></div>
+                    <div class="form-group"><label><i class="fas fa-users"></i> Возраст</label><select id="genAge"><option>1-4 класс</option><option>5-7 класс</option><option>8-9 класс</option><option>10-11 класс</option></select></div>
+                    <div class="form-group"><label><i class="fas fa-clock"></i> Длительность</label><select id="genDuration"><option>30 минут</option><option>45 минут</option><option>60 минут</option><option>90 минут</option></select></div>
+                    <div class="form-group"><label><i class="fas fa-bullseye"></i> Тема</label><select id="genTopic"><option>Патриотическое воспитание</option><option>Здоровый образ жизни</option><option>Экология</option><option>Профориентация</option><option>Традиции и культура</option><option>Безопасность</option><option>Дружба и коллектив</option><option>Творчество</option></select></div>
+                </div>
+                <button class="btn btn-primary" onclick="generateScenario()" style="width: auto;"><i class="fas fa-wand-magic-sparkles"></i> Сгенерировать сценарий</button>
+                <div id="generatorResult"></div>
+            </div>
+        </div>
+        
+        <!-- ЧЕК-ЛИСТ -->
+        <div id="tab-checklist" class="tab-content">
+            <div class="card">
+                <div class="card-header"><div class="card-title"><i class="fas fa-tasks"></i> Чек-лист подготовки мероприятия</div></div>
+                <p style="color: var(--gray); margin-bottom: 20px;">Отмечайте выполненные пункты — прогресс сохраняется автоматически</p>
+                <div id="checklistContainer"></div>
+            </div>
+        </div>
+        
+        <!-- ИЗБРАННОЕ -->
+        <div id="tab-favorites" class="tab-content">
+            <div class="card">
+                <div class="card-header"><div class="card-title"><i class="fas fa-heart"></i> Избранные мероприятия</div></div>
+                <div class="events-grid" id="favoritesGrid"></div>
+            </div>
+        </div>
+        
+        <!-- МОИ ПЛАНЫ -->
+        <div id="tab-myevents" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-star"></i> Мои запланированные мероприятия</div>
+                    <button class="btn btn-outline" onclick="exportPlans()" style="padding: 10px 15px; font-size: 0.9rem;"><i class="fas fa-download"></i> Экспорт</button>
+                </div>
+                <div class="my-events-list" id="myEventsList"></div>
+            </div>
+        </div>
+        
+        <!-- ЗАМЕТКИ -->
+        <div id="tab-notes" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title"><i class="fas fa-sticky-note"></i> Мои заметки</div>
+                    <button class="btn btn-primary" onclick="openNoteModal()" style="padding: 10px 15px; font-size: 0.9rem;"><i class="fas fa-plus"></i> Новая заметка</button>
+                </div>
+                <div class="notes-grid" id="notesGrid"></div>
+            </div>
+        </div>
+    </div>
+    
+    <button class="fab" onclick="openNoteModal()" title="Быстрая заметка"><i class="fas fa-pen"></i></button>
+</div>
+
+<!-- ===== МОДАЛКИ ===== -->
+<div class="modal-overlay" id="eventModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title"><i class="fas fa-info-circle"></i> Детали мероприятия</div>
+            <button class="modal-close" onclick="closeEventModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <div id="eventModalContent"></div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="noteModal">
+    <div class="modal">
+        <div class="modal-header">
+            <div class="modal-title"><i class="fas fa-pen"></i> Быстрая заметка</div>
+            <button class="modal-close" onclick="closeNoteModal()"><i class="fas fa-times"></i></button>
+        </div>
+        <form onsubmit="saveNote(event)">
+            <div class="form-group"><label><i class="fas fa-heading"></i> Заголовок</label><input type="text" id="noteTitle" required placeholder="Идея для мероприятия..."></div>
+            <div class="form-group"><label><i class="fas fa-align-left"></i> Текст</label><textarea id="noteText" rows="5" placeholder="Опишите идею..."></textarea></div>
+            <div class="form-group"><label><i class="fas fa-tag"></i> Категория</label><select id="noteCategory"><option>Идея</option><option>Заметка</option><option>Контакт</option><option>Материал</option><option>Важное</option></select></div>
+            <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Сохранить</button>
+                <button type="button" class="btn btn-secondary" onclick="closeNoteModal()">Отмена</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="notification" id="notification">
+    <i class="fas fa-info-circle" style="font-size: 1.5rem; color: var(--info);"></i>
+    <span id="notificationText"></span>
+</div>
+
+<script>
+// ===== ДАННЫЕ =====
+let currentUser = null;
+let currentFilter = 'all';
+let currentMonth = new Date().getMonth();
+let currentYear = new Date().getFullYear();
+
+// База мероприятий — 60+ карточек
+const eventsDatabase = [
+    // КЛАССНЫЕ ЧАСЫ
+    { id: 1, cat: 'классный час', icon: '🇷🇺', title: 'День России — мы и наша Родина', desc: 'Разговор о патриотизме, символах страны, великих соотечественниках', age: '5-11', duration: '45', rating: 4.8, materials: 'Презентация, флаг, герб, гимн', goals: 'Воспитание патриотизма, уважения к истории' },
+    { id: 2, cat: 'классный час', icon: '🌍', title: 'День Земли — как спасти планету', desc: 'Экологическое воспитание, раздельный сбор, экономия ресурсов', age: '1-11', duration: '40', rating: 4.9, materials: 'Видео, карточки, плакаты', goals: 'Формирование экологической культуры' },
+    { id: 3, cat: 'классный час', icon: '👨‍👩‍👧‍👦', title: 'Семейные ценности', desc: 'Беседа о семье, традициях, уважении к старшим', age: '5-9', duration: '45', rating: 4.6, materials: 'Фотографии, рисунки', goals: 'Воспитание уважения к семье' },
+    { id: 4, cat: 'классный час', icon: '💪', title: 'Здоровый образ жизни', desc: 'Питание, спорт, режим дня, вредные привычки', age: '5-11', duration: '40', rating: 4.7, materials: 'Презентация, пирамида питания', goals: 'Формирование ЗОЖ' },
+    { id: 5, cat: 'классный час', icon: '🛡️', title: 'Безопасность в интернете', desc: 'Кибербуллинг, пароли, личные данные, фейки', age: '7-11', duration: '45', rating: 4.9, materials: 'Слайды, кейсы', goals: 'Цифровая грамотность' },
+    { id: 6, cat: 'классный час', icon: '🤝', title: 'Профессии вокруг нас', desc: 'Знакомство с профессиями родителей, профориентация', age: '5-9', duration: '40', rating: 4.5, materials: 'Карточки профессий', goals: 'Профориентация' },
+    { id: 7, cat: 'классный час', icon: '📚', title: 'День книги и чтения', desc: 'Любимые книги, почему важно читать, книжная выставка', age: '1-11', duration: '45', rating: 4.8, materials: 'Книги, закладки', goals: 'Популяризация чтения' },
+    { id: 8, cat: 'классный час', icon: '🎭', title: 'Дружба и коллектив', desc: 'Как дружить, разрешать конфликты, работать в команде', age: '3-7', duration: '40', rating: 4.7, materials: 'Игровые задания', goals: 'Социализация' },
+    { id: 9, cat: 'классный час', icon: '🏛️', title: 'День народного единства', desc: 'История праздника, многонациональная Россия', age: '5-11', duration: '45', rating: 4.6, materials: 'Презентация, карта', goals: 'Патриотическое воспитание' },
+    { id: 10, cat: 'классный час', icon: '🌸', title: '8 марта — праздник мам', desc: 'Творческие задания, стихи, открытки для мам', age: '1-7', duration: '40', rating: 4.8, materials: 'Бумага, краски, клей', goals: 'Воспитание любви к семье' },
+    
+    // ПРАЗДНИКИ
+    { id: 11, cat: 'праздник', icon: '🎄', title: 'Новогодний бал', desc: 'Общеколонный праздник с хороводами и Дедом Морозом', age: '1-11', duration: '90', rating: 4.9, materials: 'Ёлка, костюмы, музыка', goals: 'Создание праздничной атмосферы' },
+    { id: 12, cat: 'праздник', icon: '🎓', title: 'Последний звонок', desc: 'Торжественная линейка для 11 классов', age: '11', duration: '120', rating: 5.0, materials: 'Шары, лента, музыка', goals: 'Прощание со школой' },
+    { id: 13, cat: 'праздник', icon: '🍂', title: 'Осенний бал', desc: 'Конкурс на лучший осенний букет и костюм', age: '1-7', duration: '60', rating: 4.7, materials: 'Природный материал', goals: 'Развитие творчества' },
+    { id: 14, cat: 'праздник', icon: '👨‍👩‍👧', title: 'День семьи, любви и верности', desc: 'Концерт, конкурсы для семей', age: '1-11', duration: '90', rating: 4.8, materials: 'Ромашки, сценарий', goals: 'Укрепление семейных ценностей' },
+    { id: 15, cat: 'праздник', icon: '🎉', title: 'День учителя', desc: 'Концерт и подарки для педагогов', age: '5-11', duration: '90', rating: 4.9, materials: 'Сценарий, подарки', goals: 'Благодарность учителям' },
+    { id: 16, cat: 'праздник', icon: '🪖', title: 'День защитника Отечества', desc: 'Конкурс "А ну-ка, парни!", встреча с военнослужащими', age: '5-11', duration: '90', rating: 4.7, materials: 'Атрибуты, призы', goals: 'Патриотическое воспитание' },
+    { id: 17, cat: 'праздник', icon: '🌷', title: 'Масленица', desc: 'Народные гуляния, блины, игры', age: '1-11', duration: '120', rating: 4.8, materials: 'Блины, чучело', goals: 'Знакомство с традициями' },
+    { id: 18, cat: 'праздник', icon: '🎈', title: 'День знаний', desc: 'Первое сентября, линейка, первый урок', age: '1-11', duration: '60', rating: 4.9, materials: 'Шары, колокольчик', goals: 'Торжественное начало года' },
+    { id: 19, cat: 'праздник', icon: '🏆', title: 'День окончания учебного года', desc: 'Линейка, награждение лучших', age: '1-11', duration: '60', rating: 4.6, materials: 'Дипломы, грамоты', goals: 'Подведение итогов' },
+    { id: 20, cat: 'праздник', icon: '🌟', title: 'Праздник букваря', desc: 'Торжественное окончение обучения грамоте в 1 классе', age: '1', duration: '60', rating: 5.0, materials: 'Букварь, грамоты', goals: 'Празднование достижения' },
+    
+    // ЭКСКУРСИИ
+    { id: 21, cat: 'экскурсия', icon: '🏛️', title: 'Краеведческий музей', desc: 'Знакомство с историей родного края', age: '3-11', duration: '120', rating: 4.8, materials: 'Экскурсовод, блокноты', goals: 'Краеведение' },
+    { id: 22, cat: 'экскурсия', icon: '🌳', title: 'Экскурсия в парк', desc: 'Изучение природы, осенние/весенние наблюдения', age: '1-7', duration: '90', rating: 4.7, materials: 'Бинокли, пакетики', goals: 'Экологическое воспитание' },
+    { id: 23, cat: 'экскурсия', icon: '🏭', title: 'Экскурсия на предприятие', desc: 'Знакомство с профессиями родителей', age: '5-11', duration: '120', rating: 4.6, materials: 'Пропуск, блокноты', goals: 'Профориентация' },
+    { id: 24, cat: 'экскурсия', icon: '📖', title: 'Посещение библиотеки', desc: 'Знакомство с работой библиотеки', age: '1-7', duration: '60', rating: 4.5, materials: 'Читательский формуляр', goals: 'Любовь к книгам' },
+    { id: 25, cat: 'экскурсия', icon: '⛪', title: 'Храмы и памятники', desc: 'Изучение архитектуры родного села', age: '5-11', duration: '90', rating: 4.7, materials: 'Фотоаппарат', goals: 'Краеведение' },
+    { id: 26, cat: 'экскурсия', icon: '🚒', title: 'Пожарная часть', desc: 'Знакомство с профессией пожарного', age: '3-9', duration: '90', rating: 4.9, materials: 'Согласование', goals: 'Профориентация' },
+    { id: 27, cat: 'экскурсия', icon: '🏥', title: 'Фельдшерский пункт', desc: 'Знакомство с работой медиков', age: '3-9', duration: '60', rating: 4.6, materials: 'Согласование', goals: 'Профориентация' },
+    { id: 28, cat: 'экскурсия', icon: '🌾', title: 'Сельхозпредприятие', desc: 'Знакомство с работой на земле', age: '5-11', duration: '120', rating: 4.5, materials: 'Согласование', goals: 'Профориентация' },
+    { id: 29, cat: 'экскурсия', icon: '🏫', title: 'Экскурсия по школе для первоклассников', desc: 'Знакомство с новым коллективом', age: '1', duration: '45', rating: 4.8, materials: 'Карта школы', goals: 'Адаптация' },
+    { id: 30, cat: 'экскурсия', icon: '🎨', title: 'Выставка в ДК', desc: 'Посещение художественной выставки', age: '5-11', duration: '60', rating: 4.7, materials: 'Согласование', goals: 'Эстетическое воспитание' },
+    
+    // КОНКУРСЫ
+    { id: 31, cat: 'конкурс', icon: '🎤', title: 'Конкурс чтецов', desc: 'Выразительное чтение стихов', age: '1-11', duration: '90', rating: 4.8, materials: 'Жюри, призы', goals: 'Развитие речи' },
+    { id: 32, cat: 'конкурс', icon: '🎨', title: 'Конкурс рисунков', desc: 'Тематические рисунки', age: '1-11', duration: '60', rating: 4.9, materials: 'Бумага, краски', goals: 'Развитие творчества' },
+    { id: 33, cat: 'конкурс', icon: '🧠', title: 'Олимпиада по предметам', desc: 'Школьный этап всероссийской олимпиады', age: '5-11', duration: '180', rating: 4.7, materials: 'Задания, бланки', goals: 'Выявление одарённых' },
+    { id: 34, cat: 'конкурс', icon: '💃', title: 'Конкурс танца', desc: 'Современные и народные танцы', age: '3-11', duration: '90', rating: 4.8, materials: 'Музыка, костюмы', goals: 'Развитие творческих способностей' },
+    { id: 35, cat: 'конкурс', icon: '🎬', title: 'Конкурс видеороликов', desc: 'Съёмка коротких фильмов', age: '7-11', duration: 'нед', rating: 4.6, materials: 'Телефоны, монтаж', goals: 'Медиаграмотность' },
+    { id: 36, cat: 'конкурс', icon: '🍲', title: 'Конкурс поваров', desc: 'Приготовление блюд', age: '5-11', duration: '120', rating: 4.9, materials: 'Кухня, продукты', goals: 'Бытовые навыки' },
+    { id: 37, cat: 'конкурс', icon: '🎭', title: 'Театральная постановка', desc: 'Конкурс школьных спектаклей', age: '3-11', duration: 'нед', rating: 4.8, materials: 'Костюмы, декорации', goals: 'Развитие актёрских способностей' },
+    { id: 38, cat: 'конкурс', icon: '✍️', title: 'Конкурс сочинений', desc: 'Литературное творчество', age: '5-11', duration: 'нед', rating: 4.5, materials: 'Темы, бланки', goals: 'Развитие речи' },
+    { id: 39, cat: 'конкурс', icon: '🔬', title: 'Конкурс научных проектов', desc: 'Защита исследовательских работ', age: '7-11', duration: 'нед', rating: 4.7, materials: 'Презентации', goals: 'Научное мышление' },
+    { id: 40, cat: 'конкурс', icon: '🎵', title: 'Конкурс песни', desc: 'Вокальные номера', age: '1-11', duration: '90', rating: 4.8, materials: 'Микрофон, фонограммы', goals: 'Развитие музыкальности' },
+    
+    // АКЦИИ
+    { id: 41, cat: 'акция', icon: '🎁', title: 'Акция "Добрые дела"', desc: 'Помощь ветеранам, пожилым', age: '5-11', duration: 'нед', rating: 4.9, materials: 'Список адресов', goals: 'Воспитание милосердия' },
+    { id: 42, cat: 'акция', icon: '🌱', title: 'Акция "Посади дерево"', desc: 'Озеленение территории школы', age: '1-11', duration: 'день', rating: 4.8, materials: 'Саженцы, лопаты', goals: 'Экологическое воспитание' },
+    { id: 43, cat: 'акция', icon: '📚', title: 'Акция "Книги в дар"', desc: 'Сбор книг для библиотеки', age: '1-11', duration: 'нед', rating: 4.6, materials: 'Коробки, список', goals: 'Пополнение фонда' },
+    { id: 44, cat: 'акция', icon: '🐾', title: 'Акция "Помощь бездомным животным"', desc: 'Сбор корма, средств', age: '3-11', duration: 'нед', rating: 4.9, materials: 'Мешки, объявления', goals: 'Милосердие' },
+    { id: 45, cat: 'акция', icon: '♻️', title: 'Акция "Сдай макулатуру"', desc: 'Сбор вторсырья', age: '1-11', duration: 'нед', rating: 4.5, materials: 'Мешки, весы', goals: 'Экология' },
+    { id: 46, cat: 'акция', icon: '🎗️', title: 'Акция "Георгиевская ленточка"', desc: 'Раздача ленточек 9 мая', age: '5-11', duration: 'день', rating: 4.8, materials: 'Ленточки', goals: 'Память о ВОВ' },
+    { id: 47, cat: 'акция', icon: '💌', title: 'Акция "Письмо солдату"', desc: 'Написание писем военнослужащим', age: '5-11', duration: 'нед', rating: 4.7, materials: 'Бумага, конверты', goals: 'Патриотизм' },
+    { id: 48, cat: 'акция', icon: '🕯️', title: 'Акция "Свеча памяти"', desc: 'Возложение цветов к памятнику', age: '5-11', duration: 'день', rating: 4.9, materials: 'Свечи, цветы', goals: 'Память о ВОВ' },
+    { id: 49, cat: 'акция', icon: '🤲', title: 'Акция "Коробка храбрости"', desc: 'Сбор игрушек для больниц', age: '1-11', duration: 'нед', rating: 4.8, materials: 'Коробка, игрушки', goals: 'Милосердие' },
+    { id: 50, cat: 'акция', icon: '🌈', title: 'Акция "Радуга добрых дел"', desc: 'Ежедневные добрые поступки', age: '1-11', duration: 'нед', rating: 4.6, materials: 'Дневник дел', goals: 'Нравственное воспитание' },
+    
+    // ПРОЕКТЫ
+    { id: 51, cat: 'проект', icon: '📖', title: 'Проект "История моей семьи"', desc: 'Создание генеалогического древа', age: '5-9', duration: 'мес', rating: 4.8, materials: 'Фото, документы', goals: 'Семейные ценности' },
+    { id: 52, cat: 'проект', icon: '🏘️', title: 'Проект "Моя улица"', desc: 'Исследование истории улицы', age: '5-11', duration: 'мес', rating: 4.7, materials: 'Архив, фото', goals: 'Краеведение' },
+    { id: 53, cat: 'проект', icon: '🌿', title: 'Проект "Лекарственные растения"', desc: 'Сбор и описание трав', age: '5-9', duration: 'мес', rating: 4.6, materials: 'Гербарий', goals: 'Экология' },
+    { id: 54, cat: 'проект', icon: '🎨', title: 'Проект "Школа мечты"', desc: 'Проектирование идеальной школы', age: '5-11', duration: 'мес', rating: 4.8, materials: 'Ватман, маркеры', goals: 'Критическое мышление' },
+    { id: 55, cat: 'проект', icon: '📰', title: 'Проект "Школьная газета"', desc: 'Создание стенгазеты', age: '5-11', duration: 'мес', rating: 4.5, materials: 'Ноутбук, фото', goals: 'Медиаграмотность' },
+    { id: 56, cat: 'проект', icon: '🎥', title: 'Проект "Фильм о школе"', desc: 'Съёмка документального фильма', age: '7-11', duration: 'мес', rating: 4.7, materials: 'Камера, монтаж', goals: 'Медиаграмотность' },
+    { id: 57, cat: 'проект', icon: '🔬', title: 'Проект "Эксперименты дома"', desc: 'Простые опыты с детьми', age: '3-7', duration: 'мес', rating: 4.9, materials: 'Реактивы, инструкции', goals: 'Научное мышление' },
+    { id: 58, cat: 'проект', icon: '🌍', title: 'Проект "Культуры народов России"', desc: 'Изучение традиций народов', age: '5-11', duration: 'мес', rating: 4.8, materials: 'Костюмы, посуда', goals: 'Толерантность' },
+    { id: 59, cat: 'проект', icon: '💡', title: 'Проект "Школа будущего"', desc: 'Идеи по улучшению школы', age: '7-11', duration: 'мес', rating: 4.6, materials: 'План, макет', goals: 'Критическое мышление' },
+    { id: 60, cat: 'проект', icon: '🐝', title: 'Проект "Пасека при школе"', desc: 'Изучение жизни пчёл', age: '5-9', duration: 'мес', rating: 4.7, materials: 'Книги, фото', goals: 'Экология' },
+    
+    // СПОРТ
+    { id: 61, cat: 'спорт', icon: '⚽', title: 'Турнир по футболу', desc: 'Междуклассные соревнования', age: '5-11', duration: 'день', rating: 4.8, materials: 'Мячи, форма', goals: 'Здоровый образ жизни' },
+    { id: 62, cat: 'спорт', icon: '🏃', title: 'Лыжные гонки', desc: 'Зимние соревнования', age: '5-11', duration: 'день', rating: 4.7, materials: 'Лыжи, трасса', goals: 'Здоровый образ жизни' },
+    { id: 63, cat: 'спорт', icon: '🏐', title: 'Волейбольный турнир', desc: 'Соревнования между классами', age: '7-11', duration: 'день', rating: 4.6, materials: 'Мячи, сетка', goals: 'Командный дух' },
+    { id: 64, cat: 'спорт', icon: '🎯', title: 'Весёлые старты', desc: 'Эстафеты для младших классов', age: '1-5', duration: '90', rating: 4.9, materials: 'Атрибуты', goals: 'Физическое развитие' },
+    { id: 65, cat: 'спорт', icon: '🚴', title: 'Велогонки', desc: 'Летние соревнования', age: '5-11', duration: 'день', rating: 4.7, materials: 'Велосипеды, трасса', goals: 'Здоровый образ жизни' },
+    { id: 66, cat: 'спорт', icon: '🏊', title: 'День здоровья', desc: 'Спортивный праздник на природе', age: '1-11', duration: 'день', rating: 4.8, materials: 'Атрибуты, вода', goals: 'ЗОЖ' },
+    { id: 67, cat: 'спорт', icon: '🥊', title: 'Мастер-класс по единоборствам', desc: 'Знакомство с боевыми искусствами', age: '5-11', duration: '90', rating: 4.6, materials: 'Кимоно, инструктор', goals: 'Самозащита' },
+    { id: 68, cat: 'спорт', icon: '🧗', title: 'Скалодром', desc: 'Занятия на искусственной стене', age: '5-11', duration: '90', rating: 4.9, materials: 'Страховка', goals: 'Физическое развитие' },
+    { id: 69, cat: 'спорт', icon: '🏸', title: 'Бадминтонный турнир', desc: 'Соревнования по бадминтону', age: '5-11', duration: 'день', rating: 4.5, materials: 'Ракетки, воланы', goals: 'Здоровый образ жизни' },
+    { id: 70, cat: 'спорт', icon: '🎳', title: 'Боулинг для класса', desc: 'Посещение боулинга', age: '5-11', duration: '120', rating: 4.8, materials: 'Обувь', goals: 'Командный дух' },
+    
+    // ТВОРЧЕСТВО
+    { id: 71, cat: 'творчество', icon: '🎨', title: 'Мастер-класс по рисованию', desc: 'Уроки рисования от художника', age: '1-11', duration: '60', rating: 4.8, materials: 'Краски, бумага', goals: 'Развитие творчества' },
+    { id: 72, cat: 'творчество', icon: '✂️', title: 'Кружок оригами', desc: 'Японское бумажное искусство', age: '1-7', duration: '45', rating: 4.7, materials: 'Бумага', goals: 'Развитие моторики' },
+    { id: 73, cat: 'творчество', icon: '🧶', title: 'Мастер-класс по вязанию', desc: 'Уроки рукоделия', age: '5-11', duration: '60', rating: 4.6, materials: 'Спицы, пряжа', goals: 'Бытовые навыки' },
+    { id: 74, cat: 'творчество', icon: '🎬', title: 'Киношкола', desc: 'Съёмка короткометражек', age: '7-11', duration: 'нед', rating: 4.9, materials: 'Камера, свет', goals: 'Медиаграмотность' },
+    { id: 75, cat: 'творчество', icon: '🎭', title: 'Театральная студия', desc: 'Занятия по актёрскому мастерству', age: '5-11', duration: 'нед', rating: 4.8, materials: 'Костюмы, сцена', goals: 'Развитие речи' },
+    { id: 76, cat: 'творчество', icon: '🎵', title: 'Школьный хор', desc: 'Пение и музыка', age: '1-11', duration: 'нед', rating: 4.7, materials: 'Ноты, пианино', goals: 'Музыкальное развитие' },
+    { id: 77, cat: 'творчество', icon: '📷', title: 'Фотокружок', desc: 'Основы фотографии', age: '7-11', duration: 'нед', rating: 4.6, materials: 'Камеры', goals: 'Медиаграмотность' },
+    { id: 78, cat: 'творчество', icon: '🪆', title: 'Народные промыслы', desc: 'Гжель, хохлома, дымка', age: '3-9', duration: '60', rating: 4.8, materials: 'Краски, заготовки', goals: 'Знакомство с культурой' },
+    { id: 79, cat: 'творчество', icon: '🧩', title: 'Кружок робототехники', desc: 'Создание роботов из конструкторов', age: '5-11', duration: 'нед', rating: 4.9, materials: 'LEGO, Arduino', goals: 'Техническое творчество' },
+    { id: 80, cat: 'творчество', icon: '✒️', title: 'Литературная гостиная', desc: 'Чтение своих стихов', age: '5-11', duration: '60', rating: 4.7, materials: 'Стихи, чай', goals: 'Литературное творчество' }
+];
+
+// Генератор сценария
+const scenarioTemplates = {
+    'Классный час': [
+        { time: '5', title: 'Организационный момент', desc: 'Приветствие, проверка готовности, создание эмоционального настроя' },
+        { time: '10', title: 'Актуализация', desc: 'Беседа по теме, вопросы к классу, обсуждение опыта' },
+        { time: '15', title: 'Основная часть', desc: 'Раскрытие темы: рассказ, видео, кейсы, дискуссия' },
+        { time: '10', title: 'Практическая работа', desc: 'Групповые задания, творческие упражнения, работа в парах' },
+        { time: '5', title: 'Рефлексия', desc: 'Подведение итогов, обратная связь, самооценка' }
+    ],
+    'Праздник': [
+        { time: '10', title: 'Встреча гостей', desc: 'Музыкальное сопровождение, оформление зала' },
+        { time: '15', title: 'Торжественное открытие', desc: 'Слово ведущего, приветствие участников' },
+        { time: '30', title: 'Концертная программа', desc: 'Номера художественной самодеятельности' },
+        { time: '20', title: 'Игровая часть', desc: 'Конкурсы, викторины, интерактивные задания' },
+        { time: '10', title: 'Награждение', desc: 'Вручение грамот, призов, благодарностей' },
+        { time: '5', title: 'Закрытие', desc: 'Финальная песня, общее фото, прощание' }
+    ],
+    'Игровая программа': [
+        { time: '5', title: 'Организационный момент', desc: 'Деление на команды, выбор капитанов' },
+        { time: '10', title: 'Разминка', desc: 'Простые игры для знакомства и разогрева' },
+        { time: '25', title: 'Основные конкурсы', desc: 'Серия заданий на смекалку, ловкость, творчество' },
+        { time: '10', title: 'Финальный этап', desc: 'Самое сложное и весёлое испытание' },
+        { time: '5', title: 'Подведение итогов', desc: 'Подсчёт баллов, награждение' }
+    ],
+    'Экскурсия': [
+        { time: '5', title: 'Инструктаж', desc: 'Правила поведения, маршрут, цели экскурсии' },
+        { time: '10', title: 'Вводная беседа', desc: 'История места, знакомство с объектом' },
+        { time: '40', title: 'Основная часть', desc: 'Осмотр экспонатов, объяснения экскурсовода' },
+        { time: '15', title: 'Свободное наблюдение', desc: 'Возможность задать вопросы, сфотографировать' },
+        { time: '10', title: 'Возвращение и обсуждение', desc: 'Впечатления, ответы на вопросы' }
+    ],
+    'Конкурс': [
+        { time: '10', title: 'Регистрация участников', desc: 'Жеребьёвка, распределение по подгруппам' },
+        { time: '5', title: 'Открытие и правила', desc: 'Слово ведущего, представление жюри, критерии' },
+        { time: '40', title: 'Конкурсные испытания', desc: 'Выступления участников, оценивание' },
+        { time: '15', title: 'Работа жюри', desc: 'Подведение итогов, совещание' },
+        { time: '10', title: 'Награждение', desc: 'Объявление победителей, вручение призов' }
+    ],
+    'Акция': [
+        { time: '10', title: 'Организационный момент', desc: 'Построение, объяснение целей акции' },
+        { time: '15', title: 'Инструктаж', desc: 'Распределение зон, правил безопасности' },
+        { time: '40', title: 'Основная работа', desc: 'Проведение акции: сбор, посадка, помощь' },
+        { time: '10', title: 'Подведение итогов', desc: 'Подсчёт результатов, фото' },
+        { time: '5', title: 'Рефлексия', desc: 'Впечатления, обсуждение' }
+    ],
+    'Проектная работа': [
+        { time: '10', title: 'Постановка проблемы', desc: 'Формулировка темы, целей проекта' },
+        { time: '15', title: 'Планирование', desc: 'Распределение ролей, этапов, сроков' },
+        { time: '30', title: 'Сбор информации', desc: 'Исследование, работа с источниками' },
+        { time: '15', title: 'Создание продукта', desc: 'Оформление результатов' },
+        { time: '10', title: 'Презентация', desc: 'Защита проекта перед аудиторией' }
+    ],
+    'Спортивное мероприятие': [
+        { time: '10', title: 'Построение и приветствие', desc: 'Знакомство команд, жеребьёвка' },
+        { time: '10', title: 'Разминка', desc: 'Общая физическая разминка' },
+        { time: '30', title: 'Соревнования', desc: 'Основная программа: эстафеты, игры' },
+        { time: '5', title: 'Заминка', desc: 'Дыхательные упражнения' },
+        { time: '5', title: 'Награждение', desc: 'Подведение итогов, призы' }
+    ]
+};
+
+// Чек-лист
+const checklistData = {
+    'За 2 недели': [
+        'Определить дату и формат мероприятия',
+        'Согласовать с администрацией',
+        'Составить список участников',
+        'Определить бюджет и источники финансирования',
+        'Заказать призы и материалы'
+    ],
+    'За неделю': [
+        'Подготовить сценарий',
+        'Назначить ответственных',
+        'Подготовить реквизит и оборудование',
+        'Разослать приглашения',
+        'Проверить помещение'
+    ],
+    'За день': [
+        'Проверить готовность материалов',
+        'Согласовать с участниками',
+        'Подготовить помещение',
+        'Проверить технику',
+        'Распечатать раздаточный материал'
+    ],
+    'В день мероприятия': [
+        'Прийти за час до начала',
+        'Проверить звук и свет',
+        'Встретить участников',
+        'Провести мероприятие',
+        'Сделать фото на память',
+        'Поблагодарить всех'
+    ],
+    'После': [
+        'Убрать помещение',
+        'Подвести итоги',
+        'Оформить отчёт',
+        'Поблагодарить участников',
+        'Сохранить материалы',
+        'Проанализировать что можно улучшить'
+    ]
+};
+
+// ===== АВТОРИЗАЦИЯ =====
+function switchAuthTab(tab, el) {
+    document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('loginForm').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('registerForm').style.display = tab === 'register' ? 'block' : 'none';
+}
+
+function handleRegister(e) {
+    e.preventDefault();
+    const name = document.getElementById('regName').value.trim();
+    const role = document.getElementById('regRole').value;
+    const cls = document.getElementById('regClass').value.trim();
+    const pass = document.getElementById('regPassword').value;
+    const pass2 = document.getElementById('regPassword2').value;
+    if (pass !== pass2) { showNotification('Пароли не совпадают!', 'error'); return; }
+    const users = JSON.parse(localStorage.getItem('rogalUsers') || '[]');
+    if (users.find(u => u.name === name)) { showNotification('Такой педагог уже зарегистрирован!', 'warning'); return; }
+    const newUser = { name, role, cls, password: pass, created: new Date().toISOString() };
+    users.push(newUser);
+    localStorage.setItem('rogalUsers', JSON.stringify(users));
+    currentUser = newUser;
+    localStorage.setItem('rogalCurrent', JSON.stringify(currentUser));
+    showNotification('Регистрация успешна!', 'success');
+    setTimeout(() => showApp(), 500);
+}
+
+function handleLogin(e) {
+    e.preventDefault();
+    const name = document.getElementById('loginName').value.trim();
+    const pass = document.getElementById('loginPassword').value;
+    const users = JSON.parse(localStorage.getItem('rogalUsers') || '[]');
+    const user = users.find(u => u.name === name && u.password === pass);
+    if (user) {
+        currentUser = user;
+        localStorage.setItem('rogalCurrent', JSON.stringify(currentUser));
+        showNotification(`Добро пожаловать, ${name.split(' ')[1] || name.split(' ')[0]}!`, 'success');
+        setTimeout(() => showApp(), 500);
+    } else {
+        showNotification('Неверное ФИО или пароль!', 'error');
+    }
+}
+
+function logout() {
+    if (!confirm('Выйти из системы?')) return;
+    currentUser = null;
+    localStorage.removeItem('rogalCurrent');
+    document.getElementById('appScreen').classList.remove('active');
+    document.getElementById('authScreen').classList.add('active');
+}
+
+function showApp() {
+    document.getElementById('authScreen').classList.remove('active');
+    document.getElementById('appScreen').classList.add('active');
+    document.getElementById('teacherNameDisplay').textContent = currentUser.name;
+    document.getElementById('teacherRoleDisplay').textContent = `${currentUser.role} • ${currentUser.cls || 'Школа'}`;
+    document.getElementById('userAvatar').textContent = (currentUser.name[0] || 'П').toUpperCase();
+    renderEvents();
+    renderPopular();
+    renderCalendar();
+    renderChecklist();
+    renderFavorites();
+    renderMyEvents();
+    renderNotes();
+    updateStats();
+    fillPlanSelect();
+}
+
+// ===== НАВИГАЦИЯ =====
+function switchTab(tabName, el) {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById(`tab-${tabName}`).classList.add('active');
+    if (tabName === 'calendar') renderCalendar();
+    if (tabName === 'favorites') renderFavorites();
+    if (tabName === 'myevents') renderMyEvents();
+    if (tabName === 'notes') renderNotes();
+}
+
+// ===== ФИЛЬТРЫ =====
+function setFilter(filter, el) {
+    currentFilter = filter;
+    document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    filterEvents();
+}
+
+function filterEvents() {
+    const search = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = eventsDatabase.filter(e => {
+        const matchesFilter = currentFilter === 'all' || e.cat === currentFilter;
+        const matchesSearch = !search || e.title.toLowerCase().includes(search) || e.desc.toLowerCase().includes(search);
+        return matchesFilter && matchesSearch;
+    });
+    renderEventsList(filtered);
+}
+
+// ===== РЕНДЕР МЕРОПРИЯТИЙ =====
+function getCatColor(cat) {
+    const colors = {
+        'классный час': 'linear-gradient(135deg, #667eea, #764ba2)',
+        'праздник': 'linear-gradient(135deg, #f093fb, #f5576c)',
+        'экскурсия': 'linear-gradient(135deg, #4facfe, #00f2fe)',
+        'конкурс': 'linear-gradient(135deg, #fa709a, #fee140)',
+        'акция': 'linear-gradient(135deg, #43e97b, #38f9d7)',
+        'проект': 'linear-gradient(135deg, #30cfd0, #330867)',
+        'спорт': 'linear-gradient(135deg, #ff9a9e, #fecfef)',
+        'творчество': 'linear-gradient(135deg, #a18cd1, #fbc2eb)'
+    };
+    return colors[cat] || colors['классный час'];
+}
+
+function renderEvents() {
+    renderEventsList(eventsDatabase);
+}
+
+function renderEventsList(events) {
+    const grid = document.getElementById('eventsGrid');
+    if (events.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-search"></i><h3>Ничего не найдено</h3><p>Попробуйте изменить фильтры</p></div>`;
+        return;
+    }
+    grid.innerHTML = events.map((e, i) => `
+        <div class="event-card" style="animation-delay: ${i*0.05}s" onclick="openEventModal(${e.id})">
+            <div class="event-banner" style="background: ${getCatColor(e.cat)}">${e.icon}</div>
+            <div class="event-body">
+                <div class="event-title">${e.title}</div>
+                <div class="event-desc">${e.desc}</div>
+                <div class="event-meta">
+                    <span class="event-tag">${e.cat}</span>
+                    <span class="event-tag">${e.age}</span>
+                    <span class="event-tag">${e.duration}</span>
+                </div>
+                <div class="event-footer">
+                    <div class="event-rating">${renderStars(e.rating)} ${e.rating}</div>
+                    <button class="event-fav ${isFavorite(e.id) ? 'active' : ''}" onclick="event.stopPropagation(); toggleFavorite(${e.id})"><i class="fas fa-heart"></i></button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+function renderStars(rating) {
+    const full = Math.floor(rating);
+    const half = rating - full >= 0.5;
+    let html = '';
+    for (let i = 0; i < 5; i++) {
+        if (i < full) html += '<i class="fas fa-star"></i>';
+        else if (i === full && half) html += '<i class="fas fa-star-half-alt"></i>';
+        else html += '<i class="far fa-star"></i>';
+    }
+    return html;
+}
+
+function renderPopular() {
+    const popular = [...eventsDatabase].sort((a,b) => b.rating - a.rating).slice(0, 4);
+    document.getElementById('popularEvents').innerHTML = popular.map(e => `
+        <div class="event-card" onclick="openEventModal(${e.id})">
+            <div class="event-banner" style="background: ${getCatColor(e.cat)}">${e.icon}</div>
+            <div class="event-body">
+                <div class="event-title">${e.title}</div>
+                <div class="event-desc">${e.desc}</div>
+                <div class="event-footer">
+                    <div class="event-rating">${renderStars(e.rating)} ${e.rating}</div>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ===== МОДАЛКА МЕРОПРИЯТИЯ =====
+function openEventModal(id) {
+    const e = eventsDatabase.find(ev => ev.id === id);
+    if (!e) return;
+    document.getElementById('eventModalContent').innerHTML = `
+        <div class="modal-banner" style="background: ${getCatColor(e.cat)}">${e.icon}</div>
+        <div class="modal-section"><h4>📋 Описание</h4><p>${e.desc}</p></div>
+        <div class="modal-section"><h4>🎯 Цель</h4><p>${e.goals}</p></div>
+        <div class="modal-section"><h4>👥 Целевая аудитория</h4><p>${e.age}</p></div>
+        <div class="modal-section"><h4>⏱ Длительность</h4><p>${e.duration}</p></div>
+        <div class="modal-section"><h4>📦 Материалы</h4><p>${e.materials}</p></div>
+        <div class="modal-section"><h4>⭐ Рейтинг</h4><div class="event-rating" style="font-size: 1.3rem;">${renderStars(e.rating)} <span style="margin-left: 10px;">${e.rating} / 5</span></div></div>
+        <div style="display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="toggleFavorite(${e.id}); openEventModal(${e.id})"><i class="fas fa-heart"></i> ${isFavorite(e.id) ? 'Убрать из избранного' : 'В избранное'}</button>
+            <button class="btn btn-accent" onclick="closeEventModal(); switchTab('generator', document.querySelectorAll('.nav-tab')[3])"><i class="fas fa-magic"></i> Сгенерировать сценарий</button>
+        </div>
+    `;
+    document.getElementById('eventModal').classList.add('active');
+}
+
+function closeEventModal() { document.getElementById('eventModal').classList.remove('active'); }
+
+// ===== ИЗБРАННОЕ =====
+function getFavorites() { return JSON.parse(localStorage.getItem(`rogalFav_${currentUser?.name}`) || '[]'); }
+function isFavorite(id) { return getFavorites().includes(id); }
+function toggleFavorite(id) {
+    let favs = getFavorites();
+    if (favs.includes(id)) favs = favs.filter(f => f !== id);
+    else favs.push(id);
+    localStorage.setItem(`rogalFav_${currentUser.name}`, JSON.stringify(favs));
+    renderEvents(); renderFavorites(); updateStats();
+    showNotification(favs.includes(id) ? 'Добавлено в избранное' : 'Убрано из избранного', 'success');
+}
+
+function renderFavorites() {
+    const favs = getFavorites();
+    const events = eventsDatabase.filter(e => favs.includes(e.id));
+    const grid = document.getElementById('favoritesGrid');
+    if (events.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-heart"></i><h3>Нет избранных мероприятий</h3><p>Нажмите на сердечко на карточке</p></div>`;
+        return;
+    }
+    grid.innerHTML = events.map(e => `
+        <div class="event-card" onclick="openEventModal(${e.id})">
+            <div class="event-banner" style="background: ${getCatColor(e.cat)}">${e.icon}</div>
+            <div class="event-body">
+                <div class="event-title">${e.title}</div>
+                <div class="event-desc">${e.desc}</div>
+                <div class="event-footer">
+                    <div class="event-rating">${renderStars(e.rating)} ${e.rating}</div>
+                    <button class="event-fav active" onclick="event.stopPropagation(); toggleFavorite(${e.id})"><i class="fas fa-heart"></i></button>
+                </div>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ===== КАЛЕНДАРЬ =====
+function fillPlanSelect() {
+    const sel = document.getElementById('planEvent');
+    sel.innerHTML = eventsDatabase.map(e => `<option value="${e.id}">${e.icon} ${e.title}</option>`).join('');
+    document.getElementById('planDate').value = new Date().toISOString().split('T')[0];
+}
+
+function renderCalendar() {
+    const monthNames = ['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+    document.getElementById('calendarTitle').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+    const firstDay = new Date(currentYear, currentMonth, 1).getDay() || 7;
+    const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const today = new Date();
+    const plans = getMyPlans();
+    const planDates = plans.map(p => p.date);
+    
+    let html = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d => `<div class="calendar-day-name">${d}</div>`).join('');
+    for (let i = 1; i < firstDay; i++) html += '<div class="calendar-day empty"></div>';
+    for (let d = 1; d <= daysInMonth; d++) {
+        const dateStr = `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+        const isToday = d === today.getDate() && currentMonth === today.getMonth() && currentYear === today.getFullYear();
+        const hasEvent = planDates.includes(dateStr);
+        html += `<div class="calendar-day ${isToday ? 'today' : ''} ${hasEvent ? 'has-event' : ''}" onclick="selectDate('${dateStr}')"><div class="calendar-day-number">${d}</div></div>`;
+    }
+    document.getElementById('calendarGrid').innerHTML = html;
+}
+
+function changeMonth(delta) {
+    currentMonth += delta;
+    if (currentMonth < 0) { currentMonth = 11; currentYear--; }
+    if (currentMonth > 11) { currentMonth = 0; currentYear++; }
+    renderCalendar();
+}
+
+function selectDate(dateStr) {
+    document.getElementById('planDate').value = dateStr;
+    showNotification(`Дата ${dateStr} выбрана`, 'info');
+}
+
+function getMyPlans() { return JSON.parse(localStorage.getItem(`rogalPlans_${currentUser?.name}`) || '[]'); }
+
+function planEvent() {
+    const eventId = parseInt(document.getElementById('planEvent').value);
+    const date = document.getElementById('planDate').value;
+    const cls = document.getElementById('planClass').value;
+    if (!date || !cls) { showNotification('Заполните дату и класс!', 'error'); return; }
+    const event = eventsDatabase.find(e => e.id === eventId);
+    const plans = getMyPlans();
+    plans.unshift({ ...event, date, cls, planId: Date.now() });
+    localStorage.setItem(`rogalPlans_${currentUser.name}`, JSON.stringify(plans));
+    showNotification('Мероприятие запланировано!', 'success');
+    renderCalendar(); renderMyEvents(); updateStats();
+}
+
+function renderMyEvents() {
+    const plans = getMyPlans();
+    const list = document.getElementById('myEventsList');
+    if (plans.length === 0) {
+        list.innerHTML = `<div class="empty-state"><i class="fas fa-calendar-plus"></i><h3>Нет запланированных мероприятий</h3><p>Перейдите в календарь и запланируйте</p></div>`;
+        return;
+    }
+    list.innerHTML = plans.map(p => `
+        <div class="my-event-item">
+            <div class="my-event-info">
+                <div class="my-event-title">${p.icon} ${p.title}</div>
+                <div class="my-event-meta">
+                    <span><i class="fas fa-calendar"></i> ${formatDate(p.date)}</span>
+                    <span><i class="fas fa-users"></i> ${p.cls}</span>
+                    <span><i class="fas fa-clock"></i> ${p.duration}</span>
+                </div>
+            </div>
+            <button class="btn btn-danger" onclick="deletePlan(${p.planId})" style="padding: 8px 15px; font-size: 0.85rem;"><i class="fas fa-trash"></i></button>
+        </div>
+    `).join('');
+}
+
+function deletePlan(planId) {
+    if (!confirm('Удалить из плана?')) return;
+    let plans = getMyPlans().filter(p => p.planId !== planId);
+    localStorage.setItem(`rogalPlans_${currentUser.name}`, JSON.stringify(plans));
+    renderMyEvents(); renderCalendar(); updateStats();
+    showNotification('Удалено', 'info');
+}
+
+function exportPlans() {
+    const plans = getMyPlans();
+    if (plans.length === 0) { showNotification('Нет планов', 'warning'); return; }
+    const blob = new Blob([JSON.stringify(plans, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `plans_${currentUser.name.replace(/\s/g,'_')}.json`; a.click();
+    showNotification('Экспортировано!', 'success');
+}
+
+// ===== ГЕНЕРАТОР =====
+function generateScenario() {
+    const type = document.getElementById('genType').value;
+    const age = document.getElementById('genAge').value;
+    const duration = document.getElementById('genDuration').value;
+    const topic = document.getElementById('genTopic').value;
+    const stages = scenarioTemplates[type] || scenarioTemplates['Классный час'];
+    
+    document.getElementById('generatorResult').innerHTML = `
+        <div class="generator-result">
+            <h4><i class="fas fa-magic"></i> Сценарий: ${type} на тему "${topic}"</h4>
+            <p style="color: var(--gray); margin-bottom: 15px;">Возраст: ${age} • Длительность: ${duration}</p>
+            ${stages.map((s, i) => `
+                <div class="stage-block">
+                    <div class="stage-time">${s.time} мин</div>
+                    <div class="stage-content">
+                        <h5>${i+1}. ${s.title}</h5>
+                        <p>${s.desc}</p>
+                    </div>
+                </div>
+            `).join('')}
+            <button class="btn btn-primary" onclick="saveGeneratedScenario()" style="margin-top: 15px;"><i class="fas fa-save"></i> Сохранить как заметку</button>
+        </div>
+    `;
+}
+
+function saveGeneratedScenario() {
+    const type = document.getElementById('genType').value;
+    const topic = document.getElementById('genTopic').value;
+    const note = { id: Date.now(), title: `Сценарий: ${type} "${topic}"`, text: 'Автоматически сгенерирован', category: 'Идея', date: new Date().toISOString() };
+    const notes = getNotes(); notes.unshift(note);
+    localStorage.setItem(`rogalNotes_${currentUser.name}`, JSON.stringify(notes));
+    showNotification('Сценарий сохранён в заметки!', 'success');
+}
+
+// ===== ЧЕК-ЛИСТ =====
+function getChecklist() { return JSON.parse(localStorage.getItem(`rogalChecklist_${currentUser?.name}`) || '{}'); }
+
+function renderChecklist() {
+    const saved = getChecklist();
+    const container = document.getElementById('checklistContainer');
+    container.innerHTML = Object.entries(checklistData).map(([section, items]) => `
+        <div class="checklist-section">
+            <div class="checklist-title"><i class="fas fa-clock"></i> ${section}</div>
+            ${items.map((item, i) => {
+                const key = `${section}_${i}`;
+                const checked = saved[key];
+                return `<div class="checklist-item ${checked ? 'checked' : ''}" onclick="toggleCheck('${key}', this)">
+                    <div class="checklist-checkbox">${checked ? '<i class="fas fa-check"></i>' : ''}</div>
+                    <div class="checklist-text">${item}</div>
+                </div>`;
+            }).join('')}
+        </div>
+    `).join('');
+}
+
+function toggleCheck(key, el) {
+    const saved = getChecklist();
+    saved[key] = !saved[key];
+    localStorage.setItem(`rogalChecklist_${currentUser.name}`, JSON.stringify(saved));
+    el.classList.toggle('checked');
+    el.querySelector('.checklist-checkbox').innerHTML = saved[key] ? '<i class="fas fa-check"></i>' : '';
+}
+
+// ===== УДИВИ МЕНЯ =====
+function surpriseMe() {
+    const random = eventsDatabase[Math.floor(Math.random() * eventsDatabase.length)];
+    openEventModal(random.id);
+    showNotification(`🎲 Идея дня: ${random.title}`, 'success');
+}
+
+// ===== ЗАМЕТКИ =====
+function getNotes() { return JSON.parse(localStorage.getItem(`rogalNotes_${currentUser?.name}`) || '[]'); }
+function openNoteModal() { document.getElementById('noteModal').classList.add('active'); document.getElementById('noteTitle').focus(); }
+function closeNoteModal() { document.getElementById('noteModal').classList.remove('active'); }
+
+function saveNote(e) {
+    e.preventDefault();
+    const note = { id: Date.now(), title: document.getElementById('noteTitle').value, text: document.getElementById('noteText').value, category: document.getElementById('noteCategory').value, date: new Date().toISOString() };
+    const notes = getNotes(); notes.unshift(note);
+    localStorage.setItem(`rogalNotes_${currentUser.name}`, JSON.stringify(notes));
+    closeNoteModal(); renderNotes(); updateStats();
+    showNotification('Заметка сохранена!', 'success');
+}
+
+function deleteNote(id) {
+    if (!confirm('Удалить?')) return;
+    let notes = getNotes().filter(n => n.id !== id);
+    localStorage.setItem(`rogalNotes_${currentUser.name}`, JSON.stringify(notes));
+    renderNotes(); updateStats();
+}
+
+function renderNotes() {
+    const notes = getNotes();
+    const grid = document.getElementById('notesGrid');
+    if (notes.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column: 1/-1;"><i class="fas fa-sticky-note"></i><h3>Нет заметок</h3></div>`;
+        return;
+    }
+    grid.innerHTML = notes.map(n => `
+        <div class="note-card">
+            <div class="note-header">
+                <div class="note-title">${n.title}</div>
+                <button class="note-delete" onclick="deleteNote(${n.id})"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="note-text">${n.text}</div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <span class="note-date">${formatDate(n.date)}</span>
+                <span class="event-tag">${n.category}</span>
+            </div>
+        </div>
+    `).join('');
+}
+
+// ===== СТАТИСТИКА =====
+function updateStats() {
+    document.getElementById('statTotal').textContent = eventsDatabase.length;
+    document.getElementById('statFav').textContent = getFavorites().length;
+    document.getElementById('statPlanned').textContent = getMyPlans().length;
+    document.getElementById('statNotes').textContent = getNotes().length;
+    const avg = (eventsDatabase.reduce((s,e) => s + e.rating, 0) / eventsDatabase.length).toFixed(1);
+    document.getElementById('statAvgRating').textContent = avg;
+}
+
+// ===== УТИЛИТЫ =====
+function formatDate(d) { return new Date(d).toLocaleDateString('ru-RU', { day: '2-digit', month: '2-digit', year: 'numeric' }); }
+function showNotification(text, type = 'info') {
+    const n = document.getElementById('notification');
+    n.className = `notification show ${type}`;
+    document.getElementById('notificationText').textContent = text;
+    setTimeout(() => n.classList.remove('show'), 3000);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const saved = localStorage.getItem('rogalCurrent');
+    if (saved) { currentUser = JSON.parse(saved); showApp(); }
+});
+document.addEventListener('click', (e) => {
+    if (e.target.classList.contains('modal-overlay')) e.target.classList.remove('active');
+});
+</script>
+</body>
+</html>
